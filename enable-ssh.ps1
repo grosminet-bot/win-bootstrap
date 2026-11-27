@@ -101,8 +101,16 @@ Enter-Apply -Apply:$Apply -Label 'OpenSSH admin'
 $PubKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKwcpmKyN14c0TzkaS36AakHl04u12zESZveDJCqJCUi grosminet@homelab'
 
 # 1. Capability OpenSSH.Server
-$cap = Get-WindowsCapability -Online | Where-Object { $_.Name -like 'OpenSSH.Server*' }
-if (-not $cap) {
+$sshdSvc = Get-Service -Name sshd -ErrorAction SilentlyContinue
+$cap = $null
+if ($sshdSvc) {
+    Write-Audit 'OpenSSH.Server' 'OK' 'service sshd deja present (ex. installe par winget) - capability ignoree'
+} else {
+    $cap = Get-WindowsCapability -Online | Where-Object { $_.Name -like 'OpenSSH.Server*' }
+}
+if ($sshdSvc) {
+    # rien a faire
+} elseif (-not $cap) {
     Write-Audit 'OpenSSH.Server' 'INFO' 'capability introuvable (build Windows inattendu) - verifier manuellement'
 } elseif ($cap.State -eq 'Installed') {
     Write-Audit 'OpenSSH.Server' 'OK' 'installe'
