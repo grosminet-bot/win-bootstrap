@@ -1,5 +1,6 @@
-# enable-ssh.ps1 - version autonome (lib + script fusionnes) pour execution depuis une URL.
-# Genere par Grosminet. ASCII strict, Windows PowerShell 5.1.
+param([switch]$Apply)
+
+# enable-ssh.ps1 - version autonome (lib + script fusionnes). param() doit rester en tete.
 
 # ===== lib commune =====
 # _lib.ps1 - fonctions communes aux scripts de customisation Windows 11 (AORUS 16X)
@@ -93,7 +94,6 @@ function Set-RegistryValueIfNeeded {
   Remplacer la valeur de $PubKey ci-dessous par la vraie cle publique de Grosminet
   AVANT de lancer avec -Apply (placeholder sinon).
 #>
-param([switch]$Apply)
 
 Enter-Apply -Apply:$Apply -Label 'OpenSSH admin'
 
